@@ -56,6 +56,28 @@ function initVideos() {
     wrapper.querySelector(".sqs-video-overlay")?.remove();
     wrapper.appendChild(iframe);
   });
+
+  document.querySelectorAll("[data-config-embed-video]").forEach((wrapper) => {
+    if (wrapper.querySelector("iframe")) return;
+
+    let config;
+    try {
+      config = JSON.parse(wrapper.getAttribute("data-config-embed-video") || "{}");
+    } catch {
+      return;
+    }
+
+    if (!config.oembedHtml) return;
+
+    const template = document.createElement("template");
+    template.innerHTML = config.oembedHtml.trim();
+    const iframe = template.content.querySelector("iframe");
+    if (!iframe) return;
+
+    iframe.setAttribute("loading", "lazy");
+    iframe.style.border = "0";
+    wrapper.appendChild(iframe);
+  });
 }
 
 function initAccordions() {
