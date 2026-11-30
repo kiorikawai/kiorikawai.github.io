@@ -29,9 +29,6 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 main > section {
   display: grid;
-  align-content: center;
-  min-height: 66vh;
-  padding-block: 6.6vmax;
 }
 
 /* Each section shares the same columns so the photo, text, and button line up. */
@@ -40,18 +37,18 @@ main > section {
   margin-inline: auto;
   width: 88%;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: repeat(var(--rows), minmax(24px, auto));
   gap: 11px;
 }
 
 .hero {
-  --rows: 9;
   position: relative;
   align-content: end;
+  min-height: 66vh;
   padding-block: 3vw;
   background: #333;
   color: white;
 }
+.hero .layout { grid-template-rows: repeat(9, minmax(24px, auto)); }
 .hero-photo {
   position: absolute;
   inset: 0;
@@ -68,14 +65,16 @@ main > section {
   backdrop-filter: blur(2px);
 }
 
-.guidance { --rows: 16; }
-.guidance-copy { grid-area: 1 / 1 / 14 / -1; }
+.guidance { padding-top: 6.6vmax; }
+.guidance .layout { row-gap: 0; }
+.guidance-copy { grid-column: 1 / -1; }
 #booking-button {
-  grid-area: 14 / 2 / 16 / 8;
+  grid-column: 2 / 8;
+  margin-block: 48px;
   display: grid;
   place-items: center;
   min-height: 48px;
-  padding: 0 1em;
+  padding: 0.35em 1em;
   border: 3px solid;
   border-radius: 300px;
   font: 700 1.25rem/1.25 Omnes, system-ui, sans-serif;
@@ -90,41 +89,35 @@ main > section {
   outline-color: #000;
 }
 
-.biography { --rows: 25; }
+.biography { padding-bottom: 6.6vmax; }
+.biography .layout { align-items: start; row-gap: 24px; }
 .portrait {
-  position: relative;
-  grid-area: 1 / 1 / 12 / 8;
+  grid-column: 1 / 8;
+  max-width: 17.5rem;
 }
 .portrait img {
-  position: absolute;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: left center;
+  height: auto;
 }
-.bio-copy {
-  grid-area: 13 / 1 / 24 / -1;
-  padding-top: calc(1.6em + 1rem);
-}
+.bio-copy { grid-column: 1 / -1; }
 
 @media (min-width: 768px) {
   .layout {
     width: min(94%, 1800px);
     grid-template-columns: repeat(24, minmax(0, 1fr));
-    grid-template-rows: repeat(var(--rows), minmax(min(2.021vw, 38.7px), auto));
   }
-  .hero { --rows: 4; }
+  .hero .layout { grid-template-rows: repeat(4, minmax(min(2.021vw, 38.7px), auto)); }
   .hero h1 {
     grid-column: 2 / 10;
     display: block;
     align-content: center;
     padding-top: 4.4rem;
   }
-  .guidance { --rows: 10; }
-  .guidance-copy { grid-area: 1 / 4 / 7 / 22; }
-  #booking-button { grid-area: 9 / 10 / 11 / 16; }
-  .portrait { grid-area: 1 / 1 / 19 / 10; }
-  .bio-copy { grid-area: 3 / 12 / 17 / 22; }
+  .guidance-copy { grid-column: 4 / 22; }
+  #booking-button { grid-column: 10 / 16; margin-block: 80px; }
+  .portrait { grid-column: 1 / 10; max-width: none; }
+  .bio-copy { grid-column: 12 / 22; }
 }
 
 @media (min-width: 768px) and (max-width: 1100px) {
